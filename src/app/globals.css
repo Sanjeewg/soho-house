@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #2b2b2b;
+
+  /* Brand — from SOHO House logo */
+  --primary: #b88e44;
+  --primary-dark: #9a7535;
+  --secondary: #2b2b2b;
+  --dark: #2b2b2b;
+  --hero-dark: #1f1f1f;
+  --accent-lime: #a3e635;
+  --soft-blue: #f8f3ea;
+  --soft-gray: #f5f5f5;
+  --sale: #ff3d70;
+  --warning: #f7b500;
+  --border: #e8e4dc;
+  --muted: #6b6b6b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-dark: var(--dark);
+  --color-hero-dark: var(--hero-dark);
+  --color-accent-lime: var(--accent-lime);
+  --color-soft-blue: var(--soft-blue);
+  --color-soft-gray: var(--soft-gray);
+  --color-sale: var(--sale);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+}
+
+html {
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.container-main {
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.section-space {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* No decorative slanted underline on headings */
+.heading-line::after,
+h1::after,
+h2::after,
+h3::after,
+h4::after,
+h5::after,
+h6::after {
+  display: none !important;
+  content: none !important;
+}
+
+.product-card {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(43, 43, 43, 0.1);
+  border-color: rgba(184, 142, 68, 0.35);
+}
+
+/* Product image hover */
+.product-image-wrap {
+  transition: background-color 0.35s ease;
+}
+
+.product-card:hover .product-image-wrap {
+  background-color: var(--soft-blue);
+}
+
+.product-image {
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.12) translateY(-6px);
+}
+
+.product-image-link {
+  display: flex;
+}
+
+.image-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Font Awesome 6 — files in /public/fonts (optional, for FA icon classes) */
+@font-face {
+  font-family: "Font Awesome 6 Pro";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src:
+    url("/fonts/fa-solid-900.woff2") format("woff2"),
+    url("/fonts/fa-solid-900.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("/fonts/fa-regular-400.woff2") format("woff2"),
+    url("/fonts/fa-regular-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Pro";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src:
+    url("/fonts/fa-light-300.woff2") format("woff2"),
+    url("/fonts/fa-light-300.ttf") format("truetype");
+}
+
+@keyframes footerFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.mobile-footer-float {
+  animation: footerFloat 2s ease-in-out infinite;
+}
+@keyframes brandTicker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+.animate-brand-ticker {
+  animation: brandTicker 28s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes categoryCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(0.94);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.category-card-reveal {
+  opacity: 0;
+  animation: categoryCardReveal 0.85s ease forwards;
+}
+
+@keyframes promoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.promo-reveal {
+  opacity: 0;
+  animation: promoReveal 0.8s ease forwards;
+}
+/* Footer: main content scrolls over brand reveal (slide-out) */
+.footer-reveal__brand {
+  position: relative;
+  z-index: 0;
+}
+
+.footer-reveal__main {
+  position: relative;
+  z-index: 10;
+  background: #ffffff;
+}
+
+.soho-brand-mask {
+  background: #ffffff;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 82%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 82%,
+    transparent 100%
+  );
+}
+
+.soho-brand-word {
+  font-size: clamp(110px, 20vw, 420px);
+  will-change: transform, opacity;
+  transition:
+    transform 0.08s linear,
+    opacity 0.08s linear;
+}
+
+@media (max-width: 767px) {
+  .soho-brand-mask {
+    height: 55vh;
+  }
+
+  .soho-brand-word {
+    font-size: clamp(72px, 24vw, 150px);
+  }
+}
+
+/* Category cards — floating 3D product + SOHO House hover */
+.category-product-3d {
+  filter: drop-shadow(0 22px 28px rgba(43, 43, 43, 0.2))
+    drop-shadow(0 8px 14px rgba(43, 43, 43, 0.1));
+  transform: perspective(1000px) rotateX(6deg) translateZ(0);
+  transition:
+    transform 0.65s cubic-bezier(0.34, 1.2, 0.64, 1),
+    filter 0.65s ease;
+  will-change: transform, filter;
+}
+
+.group:hover .category-product-3d {
+  transform: perspective(1000px) rotateX(0deg) translateY(-14px) scale(1.07);
+  filter: drop-shadow(0 36px 42px rgba(43, 43, 43, 0.26))
+    drop-shadow(0 14px 22px rgba(184, 142, 68, 0.2));
+}
+
+.category-soho-brand {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.4em;
+  line-height: 1;
+  transition: gap 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.group:hover .category-soho-brand {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05em;
+}
+
+.category-soho-brand__soho {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--primary);
+  transition: letter-spacing 0.45s ease;
+}
+
+.group:hover .category-soho-brand__soho {
+  letter-spacing: 0.38em;
+}
+
+.category-soho-brand__house {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--dark);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1),
+    color 0.35s ease;
+}
+
+.group:hover .category-soho-brand__house {
+  transform: translateY(0.15em);
+  color: var(--muted);
+}
